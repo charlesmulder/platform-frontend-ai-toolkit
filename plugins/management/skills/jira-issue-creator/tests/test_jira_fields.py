@@ -71,6 +71,22 @@ class TestActivityTypeDetection:
         result = determine_activity_type("Epic", "Q1 roadmap", "")
         assert result == ACTIVITY_TYPES["product"]
 
+    def test_risk_issue_type(self):
+        result = determine_activity_type("Risk", "Evaluate attack surface", "")
+        assert result == ACTIVITY_TYPES["security"]
+
+    def test_weakness_issue_type(self):
+        result = determine_activity_type("Weakness", "Address CWE-79", "")
+        assert result == ACTIVITY_TYPES["security"]
+
+    def test_vulnerability_issue_type(self):
+        result = determine_activity_type("Vulnerability", "Patch XSS in form", "")
+        assert result == ACTIVITY_TYPES["security"]
+
+    def test_spike_issue_type(self):
+        result = determine_activity_type("Spike", "Research migration strategy", "")
+        assert result == ACTIVITY_TYPES["future"]
+
     def test_unknown_type_fallback(self):
         result = determine_activity_type("Task", "generic task", "")
         assert result == "None"

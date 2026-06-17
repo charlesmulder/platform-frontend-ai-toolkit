@@ -50,6 +50,8 @@ Auto-generate from table below. Never prompt user for this field.
 | Condition | Activity Type |
 |-----------|---------------|
 | Issue type "Bug" | Quality / Stability / Reliability |
+| Issue type "Risk", "Weakness", or "Vulnerability" | Security & Compliance |
+| Issue type "Spike" | Future Sustainability |
 | Keywords: security, CVE, vulnerability, compliance | Security & Compliance |
 | Keywords: incident, escalation, support, production, hotfix | Incidents & Support |
 | Keywords: upgrade, migration, architecture, DX, documentation | Future Sustainability |

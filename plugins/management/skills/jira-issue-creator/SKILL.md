@@ -115,12 +115,14 @@ else:
 Infer recommended option for each:
 
 **Question 1: Team**
-- Options: "Console - Framework (Recommended)", "Console - UI"
+- Options:
+  - "Console - Framework"
+  - "Console - UI"
 - Infer from: prompt keywords, memory, or default to Framework
 
 **Question 2: Activity Type**
 - Options:
-  - "Quality / Stability / Reliability (Recommended)"
+  - "Quality / Stability / Reliability"
   - "Security & Compliance"
   - "Incidents & Support"
   - "Future Sustainability"
@@ -135,11 +137,28 @@ Infer recommended option for each:
   - New features, product work → Product
 
 **Question 3: Issue Type**
-- Options: "Story (Recommended)", "Bug", "Epic"
-- Infer from: "bug" in prompt → Bug, default Story
+- Options:
+  - "Story"
+  - "Bug"
+  - "Epic"
+  - "Risk"
+  - "Weakness"
+  - "Vulnerability"
+  - "Spike"
+- Infer from:
+  - bug, fix, crash → Bug
+  - risk, threat, exposure → Risk
+  - weakness, CWE → Weakness
+  - vulnerability, CVE, exploit → Vulnerability
+  - spike, research, investigate, explore → Spike
+  - epic, initiative, quarter → Epic
+  - new feature, capability → Story
+  - unclear → no recommendation
 
 **Question 4: Prefix**
-- Options: "[{cwd_basename}] (Recommended)", "No prefix"
+- Options:
+  - "[{cwd_basename}]"
+  - "No prefix"
 - Infer from: cwd basename (e.g., /path/to/scalprum → [scalprum])
 - Extract `[custom]` from prompt if present
 

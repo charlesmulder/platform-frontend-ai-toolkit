@@ -97,6 +97,12 @@ def determine_activity_type(issue_type: str, summary: str, description: str) -> 
     if issue_type.lower() == "bug":
         return ACTIVITY_TYPES["bug"]
 
+    if issue_type.lower() in ("risk", "weakness", "vulnerability"):
+        return ACTIVITY_TYPES["security"]
+
+    if issue_type.lower() == "spike":
+        return ACTIVITY_TYPES["future"]
+
     if issue_type.lower() in ("story", "epic"):
         return ACTIVITY_TYPES["product"]
 
@@ -282,7 +288,7 @@ def main():
     parser.add_argument("--team", help="Team name (e.g., 'Console - Framework')")
     parser.add_argument(
         "--issue-type",
-        choices=["Story", "Bug", "Epic"],
+        choices=["Story", "Bug", "Epic", "Risk", "Weakness", "Vulnerability", "Spike"],
         default="Story",
         help="Issue type (default: Story)"
     )
